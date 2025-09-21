@@ -1,0 +1,406 @@
+Contains notes from Matlab onramp 
+
+use of semi colon does not print the result
+
+
+Save and Load
+You can save variables in your workspace to a MAT-file, a file format specific to MATLAB, by using the save command.
+
+When you switch to a new problem in MATLAB, you might want to tidy up your workspace. You can remove all the variables from your workspace with the clear command.
+
+On the right side of the screen, look at the Workspace browser. You can see that clear removed all the variables.
+
+Notice that the variable data is listed in the Workspace browser. Remember, you can see the contents of any variable by entering the name of the variable in the Command Window.
+
+The clear command cleans up the workspace. You can use the clc command to clean up the Command Window.
+
+clear -- cleans the entire workspace
+clc -- cleans only the command window
+
+When you close MATLAB, it clears the workspace. Before closing MATLAB, you can use MAT-files to save your variables. You can then load the variables into the workspace when you reopen MATLAB.
+
+To load or save only some of your variables, you can use additional inputs with the commands.
+
+The provided file myData.mat contains multiple variables. Try loading just the variable k.
+>> load myData k
+
+Then try saving the variable k to a new MAT-file named justk.mat.
+>> save justk k
+
+===========================================
+Built in functions and constants
+MATLAB contains built-in constants, such as pi to represent π.
+>> a = pi
+a = 
+    3.1416
+Although the Command Window output shows only four decimal places for pi, MATLAB internally represents the built-in constant with more decimal places.
+
+MATLAB contains a wide variety of built-in functions, such as abs (absolute value) and eig (eigenvalues).
+>> a = sin(-5)
+a = 
+    0.9589
+Pass inputs to functions by using parentheses, similar to function notation in math.
+
+Note that the solution contains the imaginary number i, which is a built-in constant in MATLAB.
+
+The Command Window output shows only the first four decimal places. You can control the displayed precision with the format function.
+
+Try displaying more decimal places of the variable x using:
+format long
+x
+
+You can switch back to the default display using:
+format short
+x
+
+format short --> enter--> variable name ===displays the variable with the format(precision) selected (here it is short)
+
+==============================================================
+Matlab desktop and Editor
+
+
+This live script contains an error. Errors prevent your code from running. If an error occurs while MATLAB is running your program, or if MATLAB detects a significant issue in your code, the status indicator at the top right becomes an error icon . The code issue is also underlined in red.
+
+==================================================================
+Matlab Array
+
+What's an Array?
+
+All MATLAB variables are arrays. So, each numeric variable can contain multiple numbers. You can store related data in one variable by using an array.
+
+
+Because arrays are a basic programming tool in the MATLAB language, it's important to get to know them and the terminology used to describe them.
+
+In MATLAB, a single number, called a scalar, is represented by a 1-by-1 array, meaning the array contains one row and one column.
+
+You can create arrays with multiple elements using square brackets.
+x = [3 5]
+x = 
+    3    5
+
+
+When you separate numbers by using spaces as shown in the previous task, MATLAB combines the numbers into a row vector, which is an array with one row and multiple columns (1-by-n). When you separate numbers by using semicolons, MATLAB creates a column vector (n-by-1).
+x = [1;3]
+x = 
+    1
+    3
+
+row vector is 1 row x n columns
+
+column vector is n rows x 1 column
+
+You can use a combination of spaces and semicolons to create a matrix, which is an array with multiple rows and columns. When creating a matrix, you enter the elements row by row.
+x = [3 4 5; 6 7 8]
+x = 
+    3    4    5
+    6    7    8
+
+To create custom arrays with calculations:
+You can perform calculations within the square brackets.
+x = [abs(-4) 4^2]
+x = 
+     4    16
+
+
+Arrays are a common data structure used throughout MATLAB. In fact, MATLAB is an abbreviation for MATrix LABoratory. Most MATLAB functionality can work on multiple values at once.
+
+MATLAB provides some flexibility for creating arrays. For example, these commands are all valid ways to create the same array.
+x = [7 9]
+x=[7,9]
+x = [7, 9]
+
+Try experimenting with spaces, commas, and semicolons when creating this matrix.
+⎡⎢⎢⎣
+7
+4
+10
+1
+5
+4
+8
+8
+2
+⎤⎥⎥⎦
+
+Remember that you can execute your script by clicking the  Run or  Run Section button in the MATLAB Toolstrip.
+
+When you're finished practicing, you may move on to the next section.
+
+===============================================================
+Create evenly spaced vectors ie step ie a=a+d where d is the difference
+
+
+For long vectors, entering individual numbers is not practical. An alternative, shorthand method for creating evenly spaced vectors is to use the colon operator (:) and specify only the start and end values.
+y = 5:8
+y = 
+    5    6    7    8
+Notice that square brackets are not needed when you use the : operator.
+
+
+The : operator uses a default spacing of 1. However, you can specify a different spacing. For example, this command specifies a spacing of 2:
+x = 20:2:26
+x = 
+    20    22    24    26
+
+start value: step : end value ------ both start and end value are included in the vector created
+
+If you know the number of elements you want in a vector (instead of the spacing between each element), you can use the linspace function.
+linspace(first,last,number_of_elements)
+
+Note the use of commas (,) to separate inputs to the linspace function.
+x = linspace(0,1,5)
+x = 
+    0    0.250    0.500    0.750    1.000
+
+Transpose function
+Both linspace and the : operator create row vectors. But what if you need a linearly spaced column vector? The transpose operator (') converts a row vector to a column vector.
+x = 1:3
+x =
+    1    2    3
+
+x = x'
+x = 
+    1
+    2
+    3
+
+How to make row vector to column vector directly
+You can create column vectors in a single command by creating the row vector and transposing it all on one line. Use parentheses to specify the order of operations.
+x = (1:2:5)'
+x = 
+    1
+    3
+    5
+
+=====================================================================
+Arrays with functions
+
+MATLAB contains many functions that create commonly used matrices, such as matrices of random numbers.
+x = rand(2)
+x = 
+    0.8147    0.1270
+    0.9058    0.9134
+The 2 in the function call rand(2) specifies that the function creates a 2-by-2 matrix of random numbers.
+
+Many matrix creation functions allow you to input one number to create a square matrix (n-by-n) or input two numbers to create a rectangular matrix (m-by-n).
+x = rand(2)
+x = 
+    0.8147    0.1270
+    0.9058    0.9134
+
+x = rand(2,3)
+x = 
+    0.6324    0.2785    0.9575
+    0.0975    0.5469    0.9649
+
+both provide the same result 
+y=(rand(1,5))' -- creates a 1 row x 5 column matrix and is transposed
+y=rand(5,1)    -- creates a 5 row x 1 column matrix
+
+
+Most array creation functions accept the same inputs as rand. For example, the zeros and ones functions create matrices of all zeros and all ones, respectively.
+x = ones(2,3)
+x = 
+    1    1    1
+    1    1    1
+
+How do you determine the size of an existing matrix? You can use the size function.
+size(x)
+
+You can also create a matrix with the same size as an existing matrix in one line of code.
+rand(size(x))
+
+=======================================================================================
+Array Indexing and modifications
+
+Refering to the position of arrays is called Indexing
+
+You can extract values from an array using row-column indexing.
+y = A(5,7)
+This syntax extracts the value in the 5th row and 7th column of A and assigns the result to the variable y.
+
+You can use the MATLAB keyword end as either a row or column index to reference the last element.
+y = A(end,2)
+
+You can use arithmetic with the keyword end. For example:
+y = A(end-1,end-2)
+
+==============================================================
+extract multiple elements
+When used as an index, the colon operator (:) specifies all the elements in that dimension. For example, this code creates a column vector containing all the elements from the first column of A.
+x = A(:,1)
+
+You can use the colon operator to specify a range of values. This code creates a matrix containing the first, second, and third rows of the matrix A.
+x = A(1:3,:)
+
+To index into a vector, use a single index value. For example, this code returns the third element of row or column vector v.
+x = v(3)
+
+Indices can be nonconsecutive numbers. For example, to extract the first, third, and sixth elements of density, use [1 3 6] as an index.
+eg: r=density([1 3 6])
+
+You can combine indexing with assignment to change array elements to other elements. For example, this code changes the value of x(1) to x(2).
+x(1) = x(2)
+
+
+==========================================================================
+Array operations
+
+MATLAB is designed to work naturally with arrays. For example, you can add a scalar value to all the elements of an array.
+x = [1 2 3];
+y = x + 2
+y = 
+     3     4     5
+
+You can add any two arrays of the same size.
+z = x + y
+
+
+You can multiply or divide all the elements of an array by a scalar.
+z = 2*x
+y = x/3
+
+You can apply basic statistical functions in MATLAB to a vector to produce a single output. For example, the maximum value of a vector can be determined using the max function.
+xMax = max(x)
+e.g : vm=max(va)
+
+MATLAB has functions that perform mathematical operations on an entire array of values in a single command. For example, you can find the square root of each element in array x with this syntax.
+xSqrt = sqrt(x)
+
+The * operator performs matrix multiplication. So, if you use * to multiply two equally sized vectors, you get an error message because the inner dimensions do not agree.
+z = [3 4] * [10 20]
+Error using  * 
+Incorrect dimensions for matrix 
+multiplication. 
+
+Important:
+The .* operator performs element-wise multiplication by multiplying the corresponding elements of two equally sized arrays.
+z = [3 4] .* [10 20]
+z = 
+
+
+==================================================================================
+Functional calls
+
+You can apply the size function to a vector or matrix to produce a single output variable containing the array size in a two-element row vector. The first element is the number of rows and the second element is the number of columns.
+s = size(x)
+
+You can also request two output variables from the size function. In this case, each variable contains the size of one of the dimensions of the input array. Use square brackets ([ ]) to request more than one output.
+[xrow,xcol] = size(x)
+
+You can find the maximum value of a vector and its corresponding index value using the max function. The first output from the max function is the maximum value of the input vector. When called with two outputs, the second output is the index value.
+[xMax,idx] = max(x)
+
+If you need only the second output from a function, you can ignore the first output by using a tilde (~) in its place.
+
+====================================================================================
+Plotting
+
+You can plot two vectors of the same length against each other using the plot function.
+plot(x,y)
+
+You can specify the color, line style, and marker of a plot by using different symbols in double quotes as another input to the plot function.
+plot(x,y,"r--o")
+The command plots a red (r) dashed (--) line with circle (o) markers. You can learn more about the available symbols in the Line Specification documentation.
+
+Notice that each plot command created a separate plot. You can plot one line on top of another in the same axes by using the hold on command.
+plot(x1,y1)
+hold on
+plot(x2,y2)
+
+While the hold state is on, plots continue to appear on the same axes. To return to the default plot behavior, where each plot appears on its own axes, enter hold off.
+
+What happens if you do not specify the x axis for a vector?
+When you plot a single vector by itself, MATLAB uses the vector values as the y-axis data and sets the x-axis data to the range of 1 to n (the number of elements in the vector).
+plot(y)
+
+When you use the plot function, you can optionally set properties using one or more name-value arguments, which consist of an argument name and an associated value. For example, this command plots a heavy line.
+plot(y,LineWidth=5)
+
+====================================================================================
+Annonate plots
+
+You can add labels to plots using plot annotation functions, such as title. The input to these functions is text. Text in MATLAB is enclosed in double quotes (").
+title("Plot Title")
+
+You can add labels to your axes using the xlabel and ylabel functions.
+ylabel("Y-Axis Label")
+
+You can add a legend to your plot using the legend function.
+legend("a","b","c")
+
+========================================================================================
+Import data as table
+
+
+To extract a variable from a table, you can use dot notation.
+var = table.VariableName
+this shows the column data
+
+========================================================================================
+Logical Indexing
+
+Relational operators, such as >, <, ==, and ~= perform comparisons between two values. The outcome of a comparison for equality or inequality is either 1 (true) or 0 (false).
+
+You can compare an array to a single scalar value using relational operators. The result is a logical array of the same size as the original array.
+[5 10 15] > 12
+ans = 
+    0    0    1
+
+You can use a logical array as an array index, so MATLAB extracts the array elements where the corresponding index is 1 (true). This example extracts all elements of v1 that are greater than 6.
+v = v1(v1 > 6)
+v =
+    6.6678
+    9.0698
+
+You can combine logical comparisons by using the logical operators AND (&) and OR (|).
+
+To find values less than 6 and greater than 5, use &.
+x = v1(v1<6 & v1>5)
+
+To find values greater than 6 or less than 2, use |.
+x = v1(v1>6 | v1<2)
+
+Try extracting the values in sample that are between 10 and 20.
+
+=====================================================================================
+Programming constructs
+
+
+if x == 0.5
+    y = 3
+end
+ use end keyword
+if condition 
+	body
+end
+
+
+indentation is needed -- important
+if condition1 
+   code 
+elseif condition2
+   code 
+else
+   code
+end
+
+
+for loop
+for c = 1:3  -- increments in count of 1 start value:end value step value is 1
+    disp(c)
+end
+
+ To loop over a vector of unknown length, you can use the length function.
+for idx = 1:length(density)
+
+
+
+
+    30    80
+
+Like many functions in MATLAB, plotting functions can accept matrix inputs. plot(A) creates a line for each column in A.
+
+If you do not want to differentiate between redshifted and blueshifted spectra, you do not need to use a for loop.
+plot(lambda,spectra)
+legend(starnames)
